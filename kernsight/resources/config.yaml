@@ -1,0 +1,18 @@
+application:
+  offline: true
+  concurrency: 2
+  resume: false
+  logging_level: INFO
+  import_formats: [json, jsonl, csv, txt]
+paths:
+  scope: scope.txt
+  database: data/kernsight.sqlite3
+  reports: reports
+  screenshots: data/screenshots
+backup:
+  enabled: false
+  directory: data/backups
+ui:
+  theme: crimson
+  sidebar_collapsed: false
+  page_size: 50

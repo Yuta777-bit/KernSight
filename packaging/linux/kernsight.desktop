@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=KernSight
+Type=Application
+Exec=KernSightDesktop
+Icon=kernsight
+Terminal=false
+Categories=Utility;

@@ -1,0 +1,17 @@
+QWidget {background:#0B0B0D;color:#F5F5F5;font:10pt "Segoe UI";}
+QListWidget,QTableWidget,QPlainTextEdit,QLineEdit,QComboBox,QSpinBox {background:#151518;border:1px solid #29292D;border-radius:6px;padding:7px;selection-background-color:#991B1B;}
+QListWidget::item {padding:11px;border-radius:5px;color:#A1A1AA;}
+QListWidget::item:selected {background:#991B1B;color:white;}
+QPushButton,QHeaderView::section {border:1px solid #29292D;background:#1C1C20;padding:9px 14px;border-radius:5px;}
+QPushButton:hover,QPushButton:focus,QLineEdit:focus,QPlainTextEdit:focus {border:1px solid #EF4444;}
+QPushButton#primary {background:#DC2626;color:white;font-weight:bold;}
+QPushButton#primary:hover {background:#991B1B;}
+QLabel#heading {font-size:22pt;font-weight:600;}
+QLabel#muted {color:#A1A1AA;}
+QLabel#metric {background:#151518;border:1px solid #29292D;border-radius:9px;padding:16px;font-size:13pt;}
+QLabel#brand {color:#EF4444;font-size:13pt;font-weight:bold;}
+QProgressBar::chunk {background:#DC2626;}
+QTableWidget {alternate-background-color:#1C1C20;gridline-color:#29292D;}
+QStatusBar {color:#A1A1AA;}
+
+QTableWidget::item {padding-left:10px;} QProgressBar {background:#1C1C20;border:1px solid #29292D;padding:3px;text-align:center;border-radius:5px;} QProgressBar::chunk {background:#991B1B;border-radius:3px;}

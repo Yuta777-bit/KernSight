@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kernsight"
+version = "1.0.0"
+description = "Intelligence begins with visibility."
+authors = [{name = "Anuj Kumar Sharma"}]
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.7,<3", "PyYAML>=6,<7", "PySide6-Essentials>=6.7,<6.11", "typer>=0.16", "rich>=13", "reportlab>=4", "psutil>=6", "Pillow>=10"]
+
+[project.scripts]
+kernsight = "kernsight.cli:app"
+
+[tool.setuptools.package-data]
+kernsight = ["resources/*/*", "resources/*.yaml", "resources/*.txt"]
+
+[tool.setuptools.packages.find]
+include = ["kernsight*"]
+namespaces = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

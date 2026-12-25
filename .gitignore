@@ -1,0 +1,17 @@
+.venv/
+*.egg-info/
+__pycache__/
+.pytest_cache/
+.coverage*
+build/
+data/*
+logs/*
+reports/*
+dist/*
+!.gitkeep
+
+.ruff_cache/
+.vercel/
+.env*
+*.sqlite*
+*.bak

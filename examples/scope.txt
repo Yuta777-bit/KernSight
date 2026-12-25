@@ -1,0 +1,5 @@
+example.org
+*.example.org
+# exclude: private.example.org
+192.0.2.0/24
+2001:db8::/32

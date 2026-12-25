@@ -1,0 +1,2 @@
+{"host":"example.org","check":"Documentation review","severity":"Info","title":"Check the owner contact in the handbook"}
+{"host":"private.example.org","check":"Excluded example"}
