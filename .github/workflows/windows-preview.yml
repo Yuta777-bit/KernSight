@@ -1,0 +1,37 @@
+name: Windows private preview
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  preview:
+    if: github.repository == 'Yuta777-bit/KernSight' && github.event.repository.private && github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python scripts/run_tests.py
+      - run: ./scripts/build_windows.ps1
+      - name: Verify and publish private prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $tag = "v1.0.0-dev.1"
+          $draft = gh release view $tag --json isDraft --jq .isDraft
+          if ($draft -ne "true") {throw "Expected a draft"}
+          gh release upload $tag dist/KernSight-Setup-Windows-x64.exe dist/KernSight-Portable-Windows-x64.zip dist/SHA256SUMS --clobber
+          if ($LASTEXITCODE) {throw "Upload failed"}
+          $assets = gh release view $tag --json assets --jq '.assets' | ConvertFrom-Json
+          foreach ($name in @("KernSight-Setup-Windows-x64.exe","KernSight-Portable-Windows-x64.zip","SHA256SUMS")) {
+            $hash = (Get-FileHash "dist/$name").Hash
+            $asset = $assets | Where-Object name -eq $name
+            if ($asset.digest -ne "sha256:$hash") {throw "Digest mismatch for $name"}
+          }
+          gh release edit $tag --draft=false --prerelease --target $env:GITHUB_SHA
