@@ -26,3 +26,4 @@ article{border-top:1px solid #3c3c40;padding-top:25px}
 h3{font-size:24px;letter-spacing:-.025em;margin:20px 0 10px}
 footer{border-top:1px solid #29292d;border-bottom:0}
 @media(max-width:760px){.art{display:none}.grid{grid-template-columns:1fr}.brand{font-size:13px}.hero p{font-size:17px}.cta{padding:12px}#workflow{padding:64px 0}}
+.portable{display:inline-block;padding:13px 16px;border:1px solid #44444d;border-radius:6px;font-size:14px;margin-top:16px}.note{margin-top:18px;font-size:13px;color:#b5b5bf}.note a{text-decoration:underline;text-underline-offset:3px}@media(max-width:760px){.hero>div{width:100%}}
